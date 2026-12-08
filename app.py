@@ -11,7 +11,7 @@ BOTLAR = [
     ("tahsilat-bot", "app.py", "Tahsilat", ":material/payments:", "tahsilat"),
     ("teklif-bot", "app.py", "Teklif", ":material/request_quote:", "teklif"),
     ("rapor-bot", "app.py", "Rapor", ":material/bar_chart:", "rapor"),
-    ("whatsapp-asistan", "panel.py", "WhatsApp", ":material/chat:", "whatsapp"),
+    ("whatsapp-asistan", "panel.py", "Müşteri asistanı", ":material/chat:", "whatsapp"),
     ("bilgi-asistani", "app.py", "Bilgi", ":material/menu_book:", "bilgi"),
     ("eticaret-bot", "app.py", "Ürün metinleri", ":material/sell:", "urun"),
     ("tesvik-bot", "app.py", "Destek başvurusu", ":material/account_balance:", "destek"),

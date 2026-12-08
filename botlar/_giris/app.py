@@ -38,7 +38,7 @@ tema.liste([
     {"baslik": "Tahsilat", "alt": "tahsilat/acik_faturalar.xlsx; bir müşteri için hatırlatma mesajını kişiselleştir", "harf": "T"},
     {"baslik": "Teklif", "alt": "örnek bir müşteri talebi yapıştır; Word teklifini indir", "harf": "T"},
     {"baslik": "Rapor", "alt": "rapor/satislar.xlsx ve giderler.xlsx; Word raporunu indir", "harf": "R"},
-    {"baslik": "WhatsApp", "alt": "deneme sohbetinde fiyat, randevu ve şikâyet yaz; uydurma cevap var mı bak", "harf": "W"},
+    {"baslik": "Müşteri asistanı", "alt": "web sitesi ve WhatsApp için; deneme sohbetinde fiyat, randevu ve şikâyet yaz", "harf": "M"},
     {"baslik": "Bilgi", "alt": "örnek belgeler hazır yüklü; prosedürlerle ilgili soru sor, kaynağına bak", "harf": "B"},
     {"baslik": "Ürün metinleri", "alt": "eticaret/urunler.xlsx; başlık ve açıklamaları kontrol et", "harf": "Ü"},
     {"baslik": "Destek başvurusu", "alt": "bir KOSGEB veya ajans program rehberi (PDF) yükle; şartları ve taslağı incele", "harf": "D"},

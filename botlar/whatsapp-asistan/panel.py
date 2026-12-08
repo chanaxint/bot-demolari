@@ -29,7 +29,7 @@ def gizli(ad: str) -> str:
     return os.environ.get(ad, "")
 
 
-if not tema.giris_ekrani("WhatsApp Asistanı", AD, gizli("UYGULAMA_SIFRESI")):
+if not tema.giris_ekrani("Müşteri Asistanı", AD, gizli("UYGULAMA_SIFRESI")):
     st.stop()
 
 
@@ -49,6 +49,13 @@ asistan = Asistan(AYAR, depo, istemci) if istemci else None
 KUR = AYAR.get("usd_tl_kur")
 
 
+def kim(musteri: str, isim: str | None = None) -> str:
+    """Listelerde gösterilecek ad: web ziyaretçilerinin adı yoktur, kısa bir kod gösterilir."""
+    if isim:
+        return isim
+    return f"Web ziyaretçisi {musteri[4:10]}" if str(musteri).startswith("web-") else musteri
+
+
 def para(usd: float) -> str:
     m = f"${usd:,.4f}" if usd < 1 else f"${usd:,.2f}"
     return m + (f" (≈ {usd * float(KUR):,.2f} TL)" if KUR else "")
@@ -57,9 +64,9 @@ def para(usd: float) -> str:
 AY_ = simdi().strftime("%Y-%m")
 OZ_ = depo.aylik_ozet(AY_)
 KU_ = next((x for x in depo.kullanim() if x["ay"] == AY_), {"istek": 0, "maliyet_usd": 0.0})
-tema.kenar("WhatsApp Asistanı", "W", AD, ["Deneme sohbetinde test edin", "Talepleri takip edin", "Bekleyenlere cevap verin"],
+tema.kenar("Müşteri Asistanı", "M", AD, ["Deneme sohbetinde test edin", "Talepleri takip edin", "Bekleyenlere cevap verin"],
            0, ("asistan cevabı", int(OZ_["asistan_cevabi"]), float(KU_["maliyet_usd"])))
-tema.baslik("WhatsApp", "asistanı", "Müşterilerinize sizin bilgilerinizle cevap verir, randevu taleplerini toplar ve "
+tema.baslik("Müşteri", "asistanı", "Web sitenizde ve WhatsApp'ta müşterilerinize sizin bilgilerinizle cevap verir, randevu taleplerini toplar ve "
             "gerektiğinde konuşmayı ekibinize devreder.")
 bekleyen = len(depo.devredilenler())
 yeni_talep = len(depo.talepler("Yeni"))
@@ -70,11 +77,11 @@ tema.kpi([
     {"etiket": "Ekibi bekleyen", "deger": bekleyen, "rozet": "cevap bekliyor" if bekleyen else "yok", "ton": "seftali" if bekleyen else "gri"},
 ])
 sekmeler = st.tabs(["Deneme sohbeti", f"Talepler ({yeni_talep})", f"Ekibi bekleyen ({bekleyen})",
-                    "Konuşmalar", "Kullanım"])
+                    "Konuşmalar", "Kullanım", "Siteye ekle"])
 
 # ---------------------------------------------------------------- Demo
 with sekmeler[0]:
-    st.caption("Müşteri gibi yazarak asistanı deneyin. Bu sohbetler gerçek WhatsApp'a gitmez.")
+    st.caption("Müşteri gibi yazarak asistanı deneyin. Bu sohbetler kimseye gönderilmez.")
     if "demo_id" not in st.session_state:
         st.session_state["demo_id"] = f"demo-{uuid.uuid4().hex[:8]}"
     demo = st.session_state["demo_id"]
@@ -124,7 +131,7 @@ with sekmeler[1]:
     for t in liste:
         a_, b_ = st.columns([6, 1], vertical_alignment="center")
         with a_:
-            tema.liste([{"baslik": f"{t['isim'] or t['musteri']}, {t['tur'] or 'Talep'}",
+            tema.liste([{"baslik": f"{kim(t['musteri'], t['isim'])}, {t['tur'] or 'Talep'}",
                          "alt": f"{t['hizmet'] or '-'}, tercih: {t['tercih'] or '-'}" + (f". {t['detay']}" if t['detay'] else "") + f" · {t['zaman'][:16]}",
                          "sag_html": tema.rozet(t["durum"].lower(), "murdum" if t["durum"] == "Yeni" else "yesil")}])
         if t["durum"] == "Yeni" and b_.button("Tamamlandı", key=f"t{t['id']}", width="stretch"):
@@ -141,7 +148,7 @@ with sekmeler[2]:
         st.success("Ekibinizden cevap bekleyen konuşma yok.")
     for d in devredilen:
         with tema.kart(f"bekleyen_{d['musteri']}"):
-            tema.liste([{"baslik": d["isim"] or d["musteri"], "alt": f"Neden: {d['devir_nedeni'] or '-'} · {d['devir_zamani'] or ''}",
+            tema.liste([{"baslik": kim(d["musteri"], d["isim"]), "alt": f"{'Web sitesi' if d['kanal'] == 'web' else 'WhatsApp'} · Neden: {d['devir_nedeni'] or '-'} · {d['devir_zamani'] or ''}",
                          "sag_html": tema.rozet("cevap bekliyor", "seftali")}])
             with st.expander("Konuşmayı göster"):
                 for g in depo.gecmis(d["musteri"], 30):
@@ -167,7 +174,7 @@ with sekmeler[3]:
     if not musteriler:
         st.info("Henüz konuşma yok.")
     else:
-        secim = st.selectbox("Konuşma", musteriler, format_func=lambda m: f"{m['isim'] or m['musteri']} ({m['mesaj_sayisi']} mesaj, {m['son_zaman'][:16]})")
+        secim = st.selectbox("Konuşma", musteriler, format_func=lambda m: f"{kim(m['musteri'], m['isim'])} ({m['mesaj_sayisi']} mesaj, {m['son_zaman'][:16]})")
         for g in depo.gecmis(secim["musteri"], 500):
             if g["rol"] == "sistem":
                 st.caption(f"Sistem notu: {g['metin']}")
@@ -193,3 +200,18 @@ with sekmeler[4]:
                                     "Çıkış token": x["cikis"], "Maliyet ($)": round(x["maliyet_usd"], 4)} for x in tum]),
                      hide_index=True, width="stretch")
     st.caption("Kesin harcama için console.anthropic.com'da Usage sayfasına bakın.")
+
+# ---------------------------------------------------------------- Siteye ekle
+with sekmeler[5]:
+    adres = gizli("SITE_ADRESI").rstrip("/")
+    with tema.kart("siteye_ekle", "Web sitesi sohbeti", "Meta hesabı gerekmeden çalışır"):
+        st.write("Aşağıdaki satır işletmenin web sitesine eklenince sağ altta bir sohbet düğmesi çıkar. "
+                 "Asistan aynı bilgilerle cevap verir; talepler ve ekibe devredilen konuşmalar bu panele düşer, "
+                 "ekibin cevabı ziyaretçinin penceresine birkaç saniye içinde gelir.")
+        if adres:
+            st.code(f'<script src="{adres}/widget.js" defer></script>', language="html")
+            st.markdown(f"Doğrudan sohbet bağlantısı (Instagram profili, Google İşletme, QR kod için): {adres}/sohbet")
+        else:
+            st.info("Bu panel kalıcı sunucuda çalışınca ekleme kodu burada görünür (SITE_ADRESI ayarı).")
+        st.caption("Kod sitenin </body> etiketinden hemen önce bir kez eklenir. WordPress, Wix, Ticimax, ikas gibi "
+                   "altyapıların hepsinde 'özel kod / script ekle' alanı vardır.")
