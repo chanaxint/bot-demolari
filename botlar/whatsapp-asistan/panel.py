@@ -88,8 +88,11 @@ with sekmeler[0]:
             st.rerun()
         k = depo.musteri(demo) or {}
         if k.get("devredildi"):
-            st.info("Bu sohbet ekibe devredildi. 'Ekibi bekleyen' sekmesinden cevap yazabilir "
-                    "veya sohbeti asistana geri verebilirsiniz.")
+            st.info("Bu sohbet ekibe devredildi; asistan artık bu müşteriye cevap vermez. Başka bir soru denemek "
+                    "için sohbeti asistana geri verin veya yeni sohbet başlatın.")
+            if st.button("Asistana geri ver", key="demo_geri_ver", type="primary", width="stretch"):
+                depo.devri_kapat(demo)
+                st.rerun()
         st.markdown("**Şunları yazmayı deneyin**")
         for ornek in ("Fiyatlarınız nedir?", "Cumartesi cilt bakımı için randevu almak istiyorum", "Otopark var mı?",
                       "Hamileyim, lazer olur mu?", "Yetkiliyle görüşmek istiyorum"):
@@ -105,6 +108,8 @@ with sekmeler[0]:
                 if g["rol"] == "personel":
                     st.caption("Ekipten")
                 st.write(g["metin"])
+        if k.get("devredildi"):
+            st.caption("Konuşma ekipte: asistan yeni mesajlara cevap vermiyor.")
         if istem := st.chat_input("Müşteri olarak yazın…", disabled=asistan is None):
             with st.spinner("Asistan yazıyor…"):
                 asistan.cevapla(demo, istem, "demo", "Demo Müşteri")
