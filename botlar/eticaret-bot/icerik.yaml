@@ -1,0 +1,38 @@
+# ============================================================
+#  E-TİCARET İÇERİK BOTU - AYARLAR
+# ============================================================
+
+marka:
+  ad: "Doğa Ev Tekstili"
+  # Metinlerin tonu
+  ton: "Sıcak, güven veren, sade. Abartısız; ürünün gerçek faydasını anlatan."
+  # Her açıklamanın sonuna eklenecek sabit metin (boş bırakılabilir)
+  imza: "Siparişleriniz aynı gün kargoya verilir."
+
+kurallar:
+  baslik_en_cok: 100        # karakter
+  baslik_en_az: 40
+  meta_en_cok: 160
+  ozellik_sayisi: 5
+  aciklama_kelime: 120      # yaklaşık kelime sayısı
+  # Kullanılmaması gereken ifadeler (reklam mevzuatı / platform kuralları)
+  yasakli_ifadeler:
+    - "en iyi"
+    - "en ucuz"
+    - "piyasanın en"
+    - "%100 garanti"
+    - "mucize"
+    - "tedavi eder"
+    - "şifa"
+    - "orijinal ürün"
+  # İngilizce metin de üretilsin mi?
+  ingilizce: false
+
+yapay_zeka:
+  # Toplu üretim için daha ucuz seçenek: claude-haiku-5-5
+  model: "claude-sonnet-5-5"
+  paralel_islem: 4
+
+fiyatlar_usd_milyon_token:
+  claude-sonnet-5-5: { giris: 2.00, cikis: 10.00 }
+  claude-haiku-5-5:  { giris: 0.10, cikis: 0.50 }

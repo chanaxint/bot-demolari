@@ -1,0 +1,50 @@
+# ============================================================
+#  RAPORLAMA BOTU - MÜŞTERİ AYARLARI
+# ============================================================
+
+firma:
+  unvan: "Yıldız Market Ltd. Şti."
+  # Raporun gönderileceği kişi (rapor başlığında görünür)
+  hazirlanan: "Yönetim"
+
+rapor:
+  # hafta: son 7 gün ile önceki 7 gün karşılaştırılır
+  # ay: bu ayın başından bugüne ile geçen ayın aynı dönemi karşılaştırılır
+  donem: "hafta"
+  # Listelerde gösterilecek ürün sayısı
+  ilk_n: 10
+  # Önceki dönemde bu tutarın altında satışı olan ürünler "en çok düşenler" listesine alınmaz
+  dusus_esik_tl: 1000
+  # Kâr marjı bu kadar puandan fazla düşen ürünler için uyarı verilir
+  marj_dusus_esik_puan: 5
+
+# Excel/CSV sütun adları. Boş bırakılırsa bot yaygın adları kendisi tanır
+# (ör. "Tarih", "Ürün Adı", "Miktar", "Tutar", "Birim Maliyet", "Cari").
+sutunlar:
+  satis:
+    tarih: ""
+    urun: ""
+    kategori: ""
+    adet: ""
+    tutar: ""          # satır toplam satış tutarı (KDV hariç önerilir)
+    birim_fiyat: ""    # tutar yoksa adet × birim fiyat kullanılır
+    maliyet: ""        # birim maliyet veya toplam maliyet
+    musteri: ""
+  gider:
+    tarih: ""
+    kalem: ""
+    tutar: ""
+
+# Otomatik e-posta için veri kaynağı (rapor_gonder.py kullanır).
+# Bilgisayardaki dosya yolu veya Google Sheets "Web'de yayınla → CSV" bağlantısı olabilir.
+kaynak:
+  satis: ""
+  gider: ""
+
+yapay_zeka:
+  # Raporun yorum kısmını yazan model. API anahtarı yoksa yorumlar kurallarla otomatik üretilir.
+  model: "claude-sonnet-5-5"
+
+fiyatlar_usd_milyon_token:
+  claude-sonnet-5-5: { giris: 2.00, cikis: 10.00 }
+  claude-haiku-5-5:  { giris: 0.10, cikis: 0.50 }

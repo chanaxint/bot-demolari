@@ -1,0 +1,1 @@
+"""Fatura okuma botu."""

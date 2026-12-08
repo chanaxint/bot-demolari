@@ -1,0 +1,66 @@
+# ============================================================
+#  FATURA BOTU - MÜŞTERİ AYARLARI
+#  Yeni bir müşteri için sadece bu dosyayı değiştirmeniz yeterli.
+# ============================================================
+
+firma:
+  # Panelin başlığında görünen isim
+  unvan: "Örnek Muhasebe Bürosu"
+  # Firmanın kendi VKN/TCKN'si (isteğe bağlı).
+  # Doldurulursa faturalar otomatik olarak "Alış" / "Satış" diye ayrılır.
+  vkn: ""
+
+yapay_zeka:
+  # PDF ve fotoğrafları okuyan model.
+  # Daha ucuz ve hızlı seçenek için: claude-haiku-5-5
+  model: "claude-sonnet-5-5"
+  # Aynı anda kaç belge işlensin
+  paralel_islem: 4
+
+# Kullanım sayacındaki tahmini maliyet için model fiyatları
+# (1 milyon token başına ABD doları; güncel fiyatlar: platform.claude.com/docs/en/about-claude/pricing)
+fiyatlar_usd_milyon_token:
+  claude-sonnet-5-5: { giris: 2.00, cikis: 10.00 }
+  claude-haiku-5-5:  { giris: 0.10, cikis: 0.50 }
+
+# Maliyeti TL olarak da görmek için güncel dolar kurunu yazın (boş bırakılırsa sadece $ gösterilir)
+usd_tl_kur:
+
+kontroller:
+  # Toplamlar karşılaştırılırken kabul edilen kuruş farkı (TL)
+  tutar_toleransi: 0.10
+  # Geçerli KDV oranları (%)
+  gecerli_kdv_oranlari: [0, 1, 10, 20]
+  # Bu kadar günden eski faturalar için uyarı verilir
+  eski_fatura_gun: 400
+
+excel:
+  # İndirilen Excel dosyasının adı (tarih otomatik eklenir)
+  dosya_adi: "faturalar"
+  # "Faturalar" sayfasındaki sütunlar ve sırası.
+  # Müşterinin muhasebe programının içe aktarma formatına göre
+  # sırayı ve başlıkları değiştirebilir, istemediğiniz satırı silebilirsiniz.
+  faturalar_sutunlari:
+    - { alan: durum,             baslik: "Durum" }
+    - { alan: dosya,             baslik: "Dosya" }
+    - { alan: yon,               baslik: "Alış/Satış" }
+    - { alan: belge_turu,        baslik: "Belge Türü" }
+    - { alan: fatura_tipi,       baslik: "Fatura Tipi" }
+    - { alan: fatura_no,         baslik: "Fatura No" }
+    - { alan: fatura_tarihi,     baslik: "Tarih" }
+    - { alan: ettn,              baslik: "ETTN" }
+    - { alan: satici_unvan,      baslik: "Satıcı Ünvan" }
+    - { alan: satici_vkn,        baslik: "Satıcı VKN/TCKN" }
+    - { alan: satici_vergi_dairesi, baslik: "Satıcı V.D." }
+    - { alan: alici_unvan,       baslik: "Alıcı Ünvan" }
+    - { alan: alici_vkn,         baslik: "Alıcı VKN/TCKN" }
+    - { alan: para_birimi,       baslik: "Para Birimi" }
+    - { alan: matrah,            baslik: "Matrah" }
+    - { alan: kdv_1,             baslik: "KDV %1" }
+    - { alan: kdv_10,            baslik: "KDV %10" }
+    - { alan: kdv_20,            baslik: "KDV %20" }
+    - { alan: kdv_toplam,        baslik: "KDV Toplam" }
+    - { alan: tevkifat,          baslik: "Tevkifat" }
+    - { alan: genel_toplam,      baslik: "Genel Toplam" }
+    - { alan: odenecek_tutar,    baslik: "Ödenecek Tutar" }
+    - { alan: kaynak,            baslik: "Okuma Yöntemi" }

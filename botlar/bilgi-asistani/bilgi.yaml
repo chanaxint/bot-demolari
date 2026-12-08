@@ -1,0 +1,22 @@
+# ============================================================
+#  ŞİRKET İÇİ BİLGİ ASİSTANI - AYARLAR
+#  Belgeleri "belgeler" klasörüne yükleyin (PDF, Word, TXT, MD, Excel, CSV).
+# ============================================================
+
+sirket: "Anadolu Klima ve Enerji Sistemleri"
+# Sorularla ilgili en fazla kaç belge parçası gösterilsin
+parca_sayisi: 8
+# Panelde gösterilecek örnek sorular
+ornek_sorular:
+  - "Yıllık izin kaç gün?"
+  - "Müşteri iade talebinde ne yapmalıyım?"
+  - "12.000 BTU klimanın fiyatı ne?"
+  - "Masraf formu nasıl doldurulur?"
+
+yapay_zeka:
+  # Daha ayrıntılı ve isabetli cevaplar için: claude-sonnet-5-5
+  model: "claude-haiku-5-5"
+
+fiyatlar_usd_milyon_token:
+  claude-sonnet-5-5: { giris: 2.00, cikis: 10.00 }
+  claude-haiku-5-5:  { giris: 0.10, cikis: 0.50 }

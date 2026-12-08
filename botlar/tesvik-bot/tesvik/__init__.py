@@ -1,0 +1,1 @@
+"""Teşvik başvuru botu."""

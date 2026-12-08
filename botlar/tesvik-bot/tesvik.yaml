@@ -1,0 +1,24 @@
+# ============================================================
+#  TEŞVİK / HİBE BAŞVURU BOTU - AYARLAR
+# ============================================================
+
+# Danışmanlık firması bilgisi (raporun altında görünür)
+hazirlayan: "Örnek Danışmanlık"
+
+# Firma bilgileri formunun varsayılan değerleri (her müşteri için panelden değiştirilebilir)
+firma_varsayilan:
+  unvan: ""
+  sektor: ""
+  nace: ""
+  il: ""
+  kurulus_yili: ""
+  calisan: ""
+  ciro: ""
+  faaliyet: ""
+
+yapay_zeka:
+  model: "claude-sonnet-5-5"
+
+fiyatlar_usd_milyon_token:
+  claude-sonnet-5-5: { giris: 2.00, cikis: 10.00 }
+  claude-haiku-5-5:  { giris: 0.10, cikis: 0.50 }

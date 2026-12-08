@@ -1,0 +1,77 @@
+# ============================================================
+#  WHATSAPP ASİSTANI - İŞLETME BİLGİLERİ
+#  Yeni müşteri için sadece bu dosyayı doldurun.
+#  Asistan SADECE burada yazan bilgilere göre cevap verir.
+# ============================================================
+
+isletme:
+  ad: "Lavanta Güzellik Merkezi"
+  sektor: "güzellik merkezi"
+  adres: "Bağdat Cad. No: 214/3, Kadıköy / İstanbul"
+  konum_linki: "https://maps.google.com/?q=Lavanta+Güzellik+Merkezi+Kadıköy"
+  telefon: "0216 000 00 00"
+  web: "lavantaguzellik.com"
+  instagram: "@lavantaguzellik"
+
+calisma_saatleri:
+  Pazartesi: "10:00-20:00"
+  Salı: "10:00-20:00"
+  Çarşamba: "10:00-20:00"
+  Perşembe: "10:00-20:00"
+  Cuma: "10:00-20:00"
+  Cumartesi: "10:00-18:00"
+  Pazar: "Kapalı"
+
+# Asistanın konuşma tarzı
+ton: "Sıcak, samimi ama profesyonel. 'Siz' diye hitap et. Kısa cümleler kur, en fazla 1-2 emoji kullan."
+
+hizmetler:
+  - { ad: "Cilt bakımı (klasik)", sure: "60 dk", fiyat: "1.200 TL" }
+  - { ad: "Hydrafacial", sure: "45 dk", fiyat: "2.500 TL" }
+  - { ad: "Kaş tasarımı", sure: "30 dk", fiyat: "450 TL" }
+  - { ad: "Kirpik lifting", sure: "60 dk", fiyat: "900 TL" }
+  - { ad: "Manikür", sure: "45 dk", fiyat: "500 TL" }
+  - { ad: "Kalıcı oje", sure: "60 dk", fiyat: "650 TL" }
+  - { ad: "Lazer epilasyon (tüm vücut)", sure: "90 dk", fiyat: "Ücretsiz ön görüşmede belirlenir" }
+
+sss:
+  - soru: "Ödeme seçenekleri neler?"
+    cevap: "Nakit, kredi kartı ve havale kabul ediyoruz. Kredi kartına 3 taksit imkânı var."
+  - soru: "Randevuyu iptal edebilir miyim?"
+    cevap: "Randevudan en az 24 saat önce haber vermeniz yeterli, ücret alınmaz."
+  - soru: "Otopark var mı?"
+    cevap: "Binanın arkasında ücretli otopark var, ilk 1 saat merkezimiz tarafından karşılanıyor."
+  - soru: "Erkeklere hizmet veriyor musunuz?"
+    cevap: "Cilt bakımı ve lazer epilasyon hizmetlerimiz erkek misafirlerimize de açık."
+
+kampanyalar:
+  - "Aralık ayı boyunca Hydrafacial + kaş tasarımı birlikte 2.700 TL."
+
+# Asistanın müşteriden toplayabileceği talep türleri
+talep_turleri: ["Randevu", "Fiyat teklifi", "Geri arama", "Şikayet", "Diğer"]
+
+# Bu durumlarda konuşma personele devredilir ve asistan susar
+personele_devir_durumlari:
+  - "Müşteri gerçek bir kişiyle görüşmek istiyorsa"
+  - "Şikayet, memnuniyetsizlik veya iade talebi varsa"
+  - "Sağlık sorunu, alerji, hamilelik gibi tıbbi bir konu soruluyorsa"
+  - "İndirim pazarlığı yapılıyorsa"
+
+mesajlar:
+  karsilama: "Merhaba, Lavanta Güzellik Merkezi'ne hoş geldiniz 🌸 Ben dijital asistanınızım; fiyat, randevu ve sorularınızda yardımcı olabilirim."
+  kvkk: "Mesajlarınız hizmet verebilmek amacıyla işlenir. Ayrıntı: lavantaguzellik.com/kvkk"
+  devir: "Sizi ekibimize aktarıyorum, en kısa sürede bir arkadaşımız buradan dönüş yapacak 🙏"
+  hata: "Şu an kısa bir teknik sorun yaşıyoruz, lütfen birkaç dakika sonra tekrar yazın ya da 0216 000 00 00'ı arayın."
+  desteklenmeyen: "Şu an sadece yazılı mesajlara cevap verebiliyorum. Sorunuzu yazarak iletebilir misiniz?"
+
+yapay_zeka:
+  # Sohbet için hızlı ve ekonomik model. Daha akıllı cevaplar için: claude-sonnet-5-5
+  model: "claude-haiku-5-5"
+  # Asistana gönderilecek geçmiş mesaj sayısı
+  gecmis_mesaj: 20
+
+fiyatlar_usd_milyon_token:
+  claude-sonnet-5-5: { giris: 2.00, cikis: 10.00 }
+  claude-haiku-5-5:  { giris: 0.10, cikis: 0.50 }
+
+usd_tl_kur:

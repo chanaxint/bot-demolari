@@ -1,0 +1,77 @@
+# ============================================================
+#  TAHSİLAT BOTU - AYARLAR
+# ============================================================
+
+firma:
+  unvan: "Kardeşler Gıda Toptan Ltd. Şti."
+  telefon: "0232 000 00 00"
+  iban: "TR00 0000 0000 0000 0000 0000 00"
+  banka: "Örnek Bankası"
+  imza: "Muhasebe Birimi"
+
+# Dosyada vade tarihi yoksa fatura tarihine eklenecek gün
+varsayilan_vade_gun: 30
+# Telefon numaralarının ülke kodu
+ulke_kodu: "90"
+
+# Excel sütun adları. Boş bırakılırsa yaygın adlar otomatik tanınır.
+sutunlar:
+  musteri: ""
+  fatura_no: ""
+  fatura_tarihi: ""
+  vade: ""
+  tutar: ""
+  odenen: ""
+  kalan: ""
+  telefon: ""
+  eposta: ""
+
+# Hatırlatma mesajları. Kullanılabilecek alanlar:
+# {musteri} {toplam} {gecikmis} {en_eski_gun} {fatura_listesi} {firma} {iban} {banka} {telefon} {imza}
+mesajlar:
+  - ad: "Vadesi yaklaşan"
+    gecikme_en_az: -7
+    gecikme_en_cok: 0
+    metin: |
+      Merhaba {musteri},
+      {firma} olarak hatırlatma yapmak isteriz: aşağıdaki faturalarınızın vadesi yaklaşıyor.
+      {fatura_listesi}
+      Toplam: {toplam} TL
+      Ödeme bilgisi: {banka} · IBAN {iban}
+      İyi çalışmalar dileriz. {imza}
+  - ad: "Nazik hatırlatma"
+    gecikme_en_az: 1
+    gecikme_en_cok: 30
+    metin: |
+      Merhaba {musteri},
+      Kayıtlarımıza göre vadesi geçmiş {gecikmis} TL bakiyeniz bulunmaktadır.
+      {fatura_listesi}
+      Ödemeyi yaptıysanız lütfen bu mesajı dikkate almayınız. Ödeme bilgisi: {banka} · IBAN {iban}
+      Sorunuz olursa {telefon} numarasından bize ulaşabilirsiniz. {imza}
+  - ad: "İkinci hatırlatma"
+    gecikme_en_az: 31
+    gecikme_en_cok: 60
+    metin: |
+      Sayın {musteri},
+      {gecikmis} TL tutarındaki bakiyenizin vadesi {en_eski_gun} gün önce dolmuştur.
+      {fatura_listesi}
+      Ödemenizi en kısa sürede {banka} · IBAN {iban} hesabına yapmanızı veya ödeme planı için bizimle görüşmenizi rica ederiz.
+      {telefon} · {imza}
+  - ad: "Son uyarı"
+    gecikme_en_az: 61
+    gecikme_en_cok: 100000
+    metin: |
+      Sayın {musteri},
+      {gecikmis} TL tutarındaki bakiyeniz {en_eski_gun} gündür ödenmemiştir. Tekrarlı hatırlatmalarımıza rağmen ödeme gerçekleşmemiştir.
+      {fatura_listesi}
+      7 gün içinde ödeme yapılmaması veya bizimle iletişime geçilmemesi halinde sevkiyatlarınızı durdurmak zorunda kalacağız.
+      Ödeme: {banka} · IBAN {iban} · İletişim: {telefon}
+      {imza}
+
+yapay_zeka:
+  # Seçilen müşteriye özel mesaj yazdırmak için (isteğe bağlı)
+  model: "claude-haiku-5-5"
+
+fiyatlar_usd_milyon_token:
+  claude-sonnet-5-5: { giris: 2.00, cikis: 10.00 }
+  claude-haiku-5-5:  { giris: 0.10, cikis: 0.50 }

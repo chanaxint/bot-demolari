@@ -1,0 +1,51 @@
+# ============================================================
+#  TEKLİF BOTU - FİRMA AYARLARI
+# ============================================================
+
+firma:
+  unvan: "Anadolu Klima ve Enerji Sistemleri Ltd. Şti."
+  adres: "Atatürk Mah. Sanayi Cad. No: 45, Ümraniye / İstanbul"
+  telefon: "0216 000 00 00"
+  eposta: "teklif@anadoluklima.com"
+  web: "anadoluklima.com"
+  vergi_dairesi: "Ümraniye"
+  vergi_no: "1234567890"
+  banka: "Örnek Bankası Ümraniye Şb."
+  iban: "TR00 0000 0000 0000 0000 0000 00"
+  yetkili_ad: "Ahmet Demir"
+  yetkili_unvan: "Satış Müdürü"
+  # Logo dosyası (depoya yükleyip adını yazın, ör. logo.png). Boş bırakılabilir.
+  logo: ""
+
+teklif:
+  on_ek: "TKL"            # Teklif no: TKL-2026-0001
+  gecerlilik_gun: 15
+  para_birimi: "TL"
+  # Teklifin altında yazacak şartlar
+  sartlar:
+    - "Fiyatlarımıza KDV dahil değildir; KDV ayrıca gösterilmiştir."
+    - "Ödeme: %50 sipariş ile, %50 montaj tesliminde."
+    - "Teslim ve montaj: sipariş onayından itibaren 7 iş günü."
+    - "Cihazlar 3 yıl üretici garantilidir; montaj işçiliği 1 yıl firmamızın garantisindedir."
+    - "Elektrik altyapısı ve tadilat işleri teklife dahil değildir."
+  kapanis: "Teklifimizi değerlendirmenizi rica eder, sorularınız için her zaman ulaşabileceğinizi hatırlatırız."
+
+# Ürün ve hizmet listesi. Fiyatlar KDV hariç.
+katalog:
+  - { kod: "KLM-09", ad: "Inverter Split Klima 9.000 BTU", birim: "Adet", fiyat: 24500, kdv: 20 }
+  - { kod: "KLM-12", ad: "Inverter Split Klima 12.000 BTU", birim: "Adet", fiyat: 28900, kdv: 20 }
+  - { kod: "KLM-18", ad: "Inverter Split Klima 18.000 BTU", birim: "Adet", fiyat: 41500, kdv: 20 }
+  - { kod: "KLM-24", ad: "Inverter Split Klima 24.000 BTU", birim: "Adet", fiyat: 52800, kdv: 20 }
+  - { kod: "KST-48", ad: "Kaset Tipi Klima 48.000 BTU", birim: "Adet", fiyat: 118000, kdv: 20 }
+  - { kod: "MNT-STD", ad: "Standart montaj (3 m bakır boru dahil)", birim: "Adet", fiyat: 3500, kdv: 20 }
+  - { kod: "BRU-EK", ad: "İlave bakır boru ve izolasyon", birim: "Metre", fiyat: 650, kdv: 20 }
+  - { kod: "BKM-YIL", ad: "Yıllık periyodik bakım", birim: "Cihaz", fiyat: 1500, kdv: 20 }
+  - { kod: "SKM-GAZ", ad: "Gaz dolumu (R32)", birim: "Cihaz", fiyat: 2200, kdv: 20 }
+  - { kod: "KSF-KSF", ad: "Keşif hizmeti", birim: "Adet", fiyat: 0, kdv: 20 }
+
+yapay_zeka:
+  model: "claude-sonnet-5-5"
+
+fiyatlar_usd_milyon_token:
+  claude-sonnet-5-5: { giris: 2.00, cikis: 10.00 }
+  claude-haiku-5-5:  { giris: 0.10, cikis: 0.50 }

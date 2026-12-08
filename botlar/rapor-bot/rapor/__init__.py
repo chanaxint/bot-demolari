@@ -1,0 +1,1 @@
+"""Yönetici raporu botu."""
