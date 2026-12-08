@@ -91,13 +91,32 @@ def tl(x, kurus: bool = True) -> str:
     return m.replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def blok_sozluk(b) -> dict:
+    """Yanıt bloğunu bir sonraki isteğe eklenecek sözlüğe çevirir (düşünme blokları dahil, eksiksiz)."""
+    return b.model_dump(mode="json", exclude_none=True) if hasattr(b, "model_dump") else dict(b)
+
+
 def arac_cagir(istemci, model: str, sistem: str, icerik, arac: dict, max_tokens: int = 4000):
-    """Claude'u tek bir araçla zorunlu çağırır: (girdi sözlüğü, giriş token, çıkış token)."""
-    y = istemci.messages.create(model=model, max_tokens=max_tokens, system=sistem, tools=[arac],
-                                tool_choice={"type": "tool", "name": arac["name"]},
-                                messages=[{"role": "user", "content": icerik}])
-    g, c = token(y)
-    for b in y.content:
-        if getattr(b, "type", None) == "tool_use":
-            return dict(b.input or {}), g, c
+    """Claude'dan cevabı tek bir araçla ister: (girdi sözlüğü, giriş token, çıkış token).
+
+    Yeni modeller aracı zorla çağırtmayı (tool_choice "tool") kabul etmiyor; bu yüzden talimatta
+    istenir, araç çağrılmazsa bir kez hatırlatılarak tekrar sorulur. Modelin düşünmesi de
+    max_tokens'tan yediği için alt sınır 4000'dir (yalnızca kullanılan token ücretlenir).
+    """
+    ad = arac["name"]
+    sistem = f"{sistem}\n\nCevabını yalnızca `{ad}` aracını çağırarak ver; araç dışında metin yazma."
+    mesajlar = [{"role": "user", "content": icerik}]
+    g = c = 0
+    for _ in range(2):
+        y = istemci.messages.create(model=model, max_tokens=max(max_tokens, 4000), system=sistem, tools=[arac],
+                                    messages=mesajlar)
+        gg, cc = token(y)
+        g, c = g + gg, c + cc
+        for b in y.content:
+            if getattr(b, "type", None) == "tool_use" and getattr(b, "name", ad) == ad:
+                return dict(b.input or {}), g, c
+        onceki = [blok_sozluk(b) for b in y.content]
+        if onceki and getattr(y, "stop_reason", None) != "max_tokens":
+            mesajlar = mesajlar + [{"role": "assistant", "content": onceki},
+                                   {"role": "user", "content": f"Lütfen cevabı `{ad}` aracını çağırarak ver."}]
     raise RuntimeError("Yapay zeka beklenen biçimde cevap vermedi")

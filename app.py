@@ -30,5 +30,7 @@ secili = st.navigation(
     position="top",
 )
 # Üst menü başlığın üstüne binmesin diye ana alanı biraz aşağı al.
-st.markdown('<style>[data-testid="stMain"] .block-container{padding-top:4.6rem;}</style>', unsafe_allow_html=True)
+st.markdown('<style>[data-testid="stMain"] .block-container{padding-top:4.6rem;}'
+            '[data-testid="stHeader"]{background:#F7F1EA!important;border-bottom:1px solid #EFE5D9;}</style>',
+            unsafe_allow_html=True)
 secili.run()

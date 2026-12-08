@@ -83,8 +83,8 @@ def kurallarla(s: Sonuc) -> Yorum:
 def claude_ile(s: Sonuc, istemci, model: str, firma: str) -> Yorum:
     veri = yz_icin_ozet(s)
     cevap = istemci.messages.create(
-        model=model, max_tokens=2000, system=TALIMAT, tools=[ARAC],
-        tool_choice={"type": "tool", "name": ARAC["name"]},
+        model=model, max_tokens=8000, tools=[ARAC],
+        system=TALIMAT + f"\n\nCevabını yalnızca `{ARAC['name']}` aracını çağırarak ver; araç dışında metin yazma.",
         messages=[{"role": "user", "content": f"Firma: {firma}\n\nHesaplanmış rakamlar (JSON):\n"
                                               f"{json.dumps(veri, ensure_ascii=False, default=str)}"}],
     )

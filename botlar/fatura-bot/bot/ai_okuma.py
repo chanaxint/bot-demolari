@@ -125,21 +125,24 @@ def token_kullanimi(yanit) -> dict:
 
 
 def claude_cagir(istemci, model: str, dosya_adi: str, veri: bytes) -> tuple[list[dict], dict]:
-    yanit = istemci.messages.create(
-        model=model,
-        max_tokens=8000,
-        system=TALIMAT,
-        tools=[ARAC],
-        tool_choice={"type": "tool", "name": ARAC["name"]},
-        messages=[{"role": "user", "content": [
-            icerik_blogu(dosya_adi, veri),
-            {"type": "text", "text": f"Dosya adı: {dosya_adi}. Bu belgedeki faturaları kaydet."},
-        ]}],
-    )
-    kullanim = token_kullanimi(yanit)
-    for blok in yanit.content:
-        if getattr(blok, "type", None) == "tool_use":
-            return list((blok.input or {}).get("faturalar") or []), kullanim
+    # Yeni modeller aracı zorla çağırtmayı kabul etmiyor: talimatta istenir, çağrılmazsa bir kez hatırlatılır.
+    sistem = TALIMAT + f"\n\nCevabını yalnızca `{ARAC['name']}` aracını çağırarak ver; araç dışında metin yazma."
+    mesajlar = [{"role": "user", "content": [
+        icerik_blogu(dosya_adi, veri),
+        {"type": "text", "text": f"Dosya adı: {dosya_adi}. Bu belgedeki faturaları kaydet."},
+    ]}]
+    kullanim = {"giris": 0, "cikis": 0}
+    for _ in range(2):
+        yanit = istemci.messages.create(model=model, max_tokens=16000, system=sistem, tools=[ARAC], messages=mesajlar)
+        k = token_kullanimi(yanit)
+        kullanim = {"giris": kullanim["giris"] + k["giris"], "cikis": kullanim["cikis"] + k["cikis"]}
+        for blok in yanit.content:
+            if getattr(blok, "type", None) == "tool_use":
+                return list((blok.input or {}).get("faturalar") or []), kullanim
+        onceki = [b.model_dump(mode="json", exclude_none=True) for b in yanit.content]
+        if onceki and getattr(yanit, "stop_reason", None) != "max_tokens":
+            mesajlar = mesajlar + [{"role": "assistant", "content": onceki},
+                                   {"role": "user", "content": f"Lütfen faturaları `{ARAC['name']}` aracını çağırarak kaydet."}]
     return [], kullanim
 
 

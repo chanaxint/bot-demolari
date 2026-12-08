@@ -73,7 +73,10 @@ def _blok(b) -> dict:
         return {"type": "text", "text": b.text}
     if tur == "tool_use":
         return {"type": "tool_use", "id": b.id, "name": b.name, "input": b.input or {}}
-    return {"type": "text", "text": ""}
+    # Düşünme blokları araç turunda aynen geri gönderilmeli; yoksa API isteği reddeder.
+    if tur in ("thinking", "redacted_thinking") and hasattr(b, "model_dump"):
+        return b.model_dump(mode="json", exclude_none=True)
+    return {}
 
 
 def maliyet_usd(giris: int, cikis: int, model: str, ayar: dict) -> float:
@@ -105,7 +108,7 @@ class Asistan:
         try:
             for _ in range(4):
                 cevap = self.istemci.messages.create(
-                    model=self.model, max_tokens=1024, system=sistem_talimati(self.ayar),
+                    model=self.model, max_tokens=4000, system=sistem_talimati(self.ayar),
                     tools=ARACLAR, messages=mesajlar,
                 )
                 yanit.api_cagri += 1
@@ -123,7 +126,7 @@ class Asistan:
                 if getattr(cevap, "stop_reason", None) != "tool_use" or not sonuclar:
                     break
                 mesajlar = mesajlar + [
-                    {"role": "assistant", "content": [_blok(b) for b in cevap.content]},
+                    {"role": "assistant", "content": [_blok(b) for b in cevap.content if _blok(b)]},
                     {"role": "user", "content": sonuclar},
                 ]
         except Exception as e:  # noqa: BLE001

@@ -11,6 +11,12 @@ import tema
 from icerik.uretim import dosya_oku, soru_cevapla, sonuc_tablosu, toplu_uret
 
 AYAR = ortak.ayar_yukle("icerik.yaml")
+
+
+def _d(x) -> str:
+    """Tablodaki boş hücreyi (None/NaN) boş metin yapar; yoksa ekranda 'nan' yazar."""
+    return "" if x is None or (isinstance(x, float) and x != x) else str(x)
+
 MARKA = (AYAR.get("marka") or {}).get("ad", "")
 MODEL = (AYAR.get("yapay_zeka") or {}).get("model", "claude-sonnet-5-5")
 tema.sayfa("Ürün Metinleri", "🛍️")
@@ -92,7 +98,7 @@ with sekme1:
         with tema.kart("urunler", "Sonuçlar", "Ürün metinleri"):
             for _, r in tablo.iterrows():
                 ton = {"Tamam": ("hazır", "yesil"), "Kontrol et": ("kontrol et", "seftali"), "Hata": ("yazılamadı", "kirmizi")}[r["Durum"]]
-                tema.liste([{"baslik": r["Yeni Başlık"] or str(r.iloc[0]), "alt": r["Kısa Açıklama"] or r["Uyarılar"],
+                tema.liste([{"baslik": _d(r["Yeni Başlık"]) or _d(r.iloc[0]), "alt": _d(r["Kısa Açıklama"]) or _d(r["Uyarılar"]),
                              "kare": True, "sag_html": tema.rozet(*ton) + (f'<span class="a">{int(r["Başlık Uzunluğu"])} karakter</span>' if r["Başlık Uzunluğu"] == r["Başlık Uzunluğu"] and r["Başlık Uzunluğu"] else "")}])
                 with st.expander("Metni göster"):
                     if r["Uyarılar"]:
